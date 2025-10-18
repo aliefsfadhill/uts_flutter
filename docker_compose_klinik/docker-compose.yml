@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  php:
+    build: .
+    ports:
+      - "8085:80"
+    volumes:
+      - ./src:/var/www/html/
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    # container_name: belajar_mysql
+    # restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: uts_microservices_alief
+      MYSQL_USER: userku
+      MYSQL_PASSWORD: passku
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 256M
+    ports:
+      - "8082:80"
+
+# Bagian ini harus di luar 'services', tanpa spasi di awal
+volumes:
+  db_data:
+    driver: local
